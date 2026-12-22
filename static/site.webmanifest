@@ -1,0 +1,9 @@
+{
+  "name": "Afrivista Safaris",
+  "short_name": "Afrivista",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#edf0e8",
+  "theme_color": "#17221c",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

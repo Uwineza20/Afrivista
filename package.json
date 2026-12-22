@@ -1,0 +1,14 @@
+{
+  "name": "afrivista-safaris",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Afrivista Safaris — static tourism website",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
