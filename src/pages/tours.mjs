@@ -1,4 +1,4 @@
-import { tours, countries, styles, img } from '../data.mjs';
+import { tours, countries, styles, img, tr } from '../i18n.mjs';
 import { page, pageHero, tourCard, icons, countryName, styleName } from '../layout.mjs';
 
 export default function toursPage() {
@@ -9,23 +9,23 @@ export default function toursPage() {
   const tourCountries = countries;
 
   const filters = `
-<form class="filters wrap" data-filters aria-label="Filter tours and experiences">
+<form class="filters wrap" data-filters aria-label="${tr('Filter tours and experiences')}">
   <fieldset class="filters__group">
-    <legend>Country</legend>
+    <legend>${tr('Country')}</legend>
     <div class="chips">
-      ${chip('country', '', 'All', true)}
+      ${chip('country', '', tr('All'), true)}
       ${tourCountries.map((c) => chip('country', c.slug, c.name)).join('')}
     </div>
   </fieldset>
   <fieldset class="filters__group">
-    <legend>Type</legend>
+    <legend>${tr('Type')}</legend>
     <div class="chips">
-      ${chip('style', '', 'All', true)}
+      ${chip('style', '', tr('All'), true)}
       ${styles.map((s) => chip('style', s.slug, s.name)).join('')}
     </div>
   </fieldset>
   <div class="filters__row">
-    <p class="filters__count" data-count aria-live="polite">${tours.length} experiences</p>
+    <p class="filters__count" data-count aria-live="polite">${tr('{n} experiences', { n: tours.length })}</p>
   </div>
 </form>`;
 
@@ -36,11 +36,11 @@ export default function toursPage() {
       ${tours.map((t) => tourCard(t)).join('')}
     </div>
     <div class="empty" data-empty hidden>
-      <h2 class="h3" data-empty-title>No experiences match those filters</h2>
-      <p data-empty-text>Try another country or type — or ask us to plan something around your dates.</p>
+      <h2 class="h3" data-empty-title>${tr('No experiences match those filters')}</h2>
+      <p data-empty-text>${tr('Try another country or type — or ask us to plan something around your dates.')}</p>
       <div class="empty__actions">
-        <button class="btn btn--ghost" type="button" data-reset-filters>Clear filters</button>
-        <button class="btn btn--sun" type="button" data-book data-empty-book>Plan a custom trip</button>
+        <button class="btn btn--ghost" type="button" data-reset-filters>${tr('Clear filters')}</button>
+        <button class="btn btn--sun" type="button" data-book data-empty-book>${tr('Plan a custom trip')}</button>
       </div>
     </div>
   </div>
@@ -50,15 +50,15 @@ export default function toursPage() {
 <section class="section section--mist">
   <div class="wrap split">
     <div>
-      <h2 class="h2">Make it one trip</h2>
-      <p class="section__lead">Most travellers combine several experiences — a gorilla trek, a day on Lake Tanganyika, a night in Kigali. Tell us what you’d like to see and a planner sends back a route with transport and stays.</p>
-      <button class="btn btn--sun" type="button" data-book>Plan a custom trip</button>
+      <h2 class="h2">${tr('Make it one trip')}</h2>
+      <p class="section__lead">${tr('Most travellers combine several experiences — a gorilla trek, a day on Lake Tanganyika, a night in Kigali. Tell us what you’d like to see and a planner sends back a route with transport and stays.')}</p>
+      <button class="btn btn--sun" type="button" data-book>${tr('Plan a custom trip')}</button>
     </div>
     <ul class="ticks">
-      <li>${icons.check} Gorillas in Rwanda, then the Rusizi Delta in Burundi</li>
-      <li>${icons.check} Golden monkeys and gorillas on back-to-back days</li>
-      <li>${icons.check} Bujumbura, Gishora drummers and Gitega in one loop</li>
-      <li>${icons.check} Add Tanzania’s Serengeti or Zanzibar to finish</li>
+      <li>${icons.check} ${tr('Gorillas in Rwanda, then the Rusizi Delta in Burundi')}</li>
+      <li>${icons.check} ${tr('Golden monkeys and gorillas on back-to-back days')}</li>
+      <li>${icons.check} ${tr('Bujumbura, Gishora drummers and Gitega in one loop')}</li>
+      <li>${icons.check} ${tr('Add Tanzania’s Serengeti or Zanzibar to finish')}</li>
     </ul>
   </div>
 </section>`;
@@ -74,15 +74,15 @@ export default function toursPage() {
 
   const detailDialog = `
 <dialog class="itin-dialog" data-itin-dialog aria-labelledby="itin-title">
-  <div class="itin-dialog__media"><img alt="" data-itin-photo><button class="icon-btn book-dialog__close" type="button" data-itin-close aria-label="Close">${icons.close}</button></div>
+  <div class="itin-dialog__media"><img alt="" data-itin-photo><button class="icon-btn book-dialog__close" type="button" data-itin-close aria-label="${tr('Close')}">${icons.close}</button></div>
   <div class="itin-dialog__body">
     <p class="itin-dialog__where" data-itin-where></p>
     <h2 class="h3" id="itin-title" data-itin-title></h2>
     <p data-itin-desc></p>
     <p class="itin-dialog__note" data-itin-note hidden></p>
     <div class="itin-dialog__foot">
-      <p>Guided by a local expert</p>
-      <button class="btn btn--sun" type="button" data-itin-book>Book this experience</button>
+      <p>${tr('Guided by a local expert')}</p>
+      <button class="btn btn--sun" type="button" data-itin-book>${tr('Book this experience')}</button>
     </div>
   </div>
 </dialog>
@@ -91,16 +91,16 @@ export default function toursPage() {
   return page({
     key: 'tours',
     path: '/tours/',
-    title: 'Tours & Experiences',
-    description: 'Gorilla trekking, wildlife safaris, lake and forest tours and cultural experiences in Rwanda, Burundi and Uganda, led by local guides.',
-    image: '1543107484-b13a21b26e8c',
+    title: tr('Tours & Experiences'),
+    description: tr('Gorilla trekking, wildlife safaris, lake and forest tours and cultural experiences in Rwanda, Burundi, Uganda, Tanzania and Kenya, led by local guides.'),
+    image: '1664793484534-497c51a08efb',
     overHero: true,
     body:
       pageHero({
-        photo: '1543107484-b13a21b26e8c',
-        title: 'Tours & Experiences',
-        lead: 'Gorilla treks, safaris, lakes, forests and royal heritage — each led by a local guide.',
-        caption: 'Giraffe and zebra on the savanna',
+        photo: '1664793484534-497c51a08efb',
+        title: tr('Tours & Experiences'),
+        lead: tr('Gorilla treks, safaris, lakes, forests and royal heritage — each led by a local guide.'),
+        caption: tr('Zebras on the savanna'),
       }) +
       filters +
       grid +

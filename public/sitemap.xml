@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://afrivistasafaris.com/</loc><lastmod>2026-10-17</lastmod></url>
-  <url><loc>https://afrivistasafaris.com/tours/</loc><lastmod>2026-10-17</lastmod></url>
-  <url><loc>https://afrivistasafaris.com/destinations/</loc><lastmod>2026-10-17</lastmod></url>
-  <url><loc>https://afrivistasafaris.com/about/</loc><lastmod>2026-10-17</lastmod></url>
-  <url><loc>https://afrivistasafaris.com/contact/</loc><lastmod>2026-10-17</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://afrivistasafaris.com/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://afrivistasafaris.com/"/><xhtml:link rel="alternate" hreflang="fr" href="https://afrivistasafaris.com/fr/"/></url>
+  <url><loc>https://afrivistasafaris.com/fr/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://afrivistasafaris.com/"/><xhtml:link rel="alternate" hreflang="fr" href="https://afrivistasafaris.com/fr/"/></url>
+  <url><loc>https://afrivistasafaris.com/tours/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://afrivistasafaris.com/tours/"/><xhtml:link rel="alternate" hreflang="fr" href="https://afrivistasafaris.com/fr/tours/"/></url>
+  <url><loc>https://afrivistasafaris.com/fr/tours/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://afrivistasafaris.com/tours/"/><xhtml:link rel="alternate" hreflang="fr" href="https://afrivistasafaris.com/fr/tours/"/></url>
+  <url><loc>https://afrivistasafaris.com/destinations/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://afrivistasafaris.com/destinations/"/><xhtml:link rel="alternate" hreflang="fr" href="https://afrivistasafaris.com/fr/destinations/"/></url>
+  <url><loc>https://afrivistasafaris.com/fr/destinations/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://afrivistasafaris.com/destinations/"/><xhtml:link rel="alternate" hreflang="fr" href="https://afrivistasafaris.com/fr/destinations/"/></url>
+  <url><loc>https://afrivistasafaris.com/about/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://afrivistasafaris.com/about/"/><xhtml:link rel="alternate" hreflang="fr" href="https://afrivistasafaris.com/fr/about/"/></url>
+  <url><loc>https://afrivistasafaris.com/fr/about/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://afrivistasafaris.com/about/"/><xhtml:link rel="alternate" hreflang="fr" href="https://afrivistasafaris.com/fr/about/"/></url>
+  <url><loc>https://afrivistasafaris.com/contact/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://afrivistasafaris.com/contact/"/><xhtml:link rel="alternate" hreflang="fr" href="https://afrivistasafaris.com/fr/contact/"/></url>
+  <url><loc>https://afrivistasafaris.com/fr/contact/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://afrivistasafaris.com/contact/"/><xhtml:link rel="alternate" hreflang="fr" href="https://afrivistasafaris.com/fr/contact/"/></url>
 </urlset>
