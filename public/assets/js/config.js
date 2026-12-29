@@ -1,6 +1,6 @@
 window.AFRIVISTA = {
   "formEndpoint": "",
   "newsletterEndpoint": "",
-  "whatsapp": "250789755725",
+  "whatsapp": "25771448656",
   "email": "booking@afrivistasafaris.com"
 };

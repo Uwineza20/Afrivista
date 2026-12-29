@@ -1,5 +1,6 @@
-import { site, tours, countries, styles, img, srcset } from './data.mjs';
+import { site, tours, countries, styles, img, srcset, langs, lang, tr, link, countryVars } from './i18n.mjs';
 
+// Labels are translated where they are printed.
 export const nav = [
   { href: '/', label: 'Home', key: 'home' },
   { href: '/tours/', label: 'Tours & Experiences', key: 'tours' },
@@ -75,34 +76,39 @@ export function tourCard(t, { sizes = '(min-width: 1100px) 33vw, (min-width: 700
     ${picture(t.photo, t.name, { sizes, w: 900 })}
     <span class="tour-card__tag">${styleName(t.style)}</span>
     <div class="tour-card__overlay">
-      <button class="btn btn--sun btn--sm" type="button" data-book="${t.slug}">Quick book</button>
+      <button class="btn btn--sun btn--sm" type="button" data-book="${t.slug}">${tr('Quick book')}</button>
     </div>
   </div>
   <div class="tour-card__body">
     <p class="tour-card__where">${countryName(t.country)}</p>
-    <h3 class="tour-card__title"><a href="/tours/?tour=${t.slug}" data-itinerary="${t.slug}">${esc(t.name)}</a></h3>
+    <h3 class="tour-card__title"><a href="${link('/tours/')}?tour=${t.slug}" data-itinerary="${t.slug}">${esc(t.name)}</a></h3>
     <p class="tour-card__summary">${esc(t.summary)}</p>
   </div>
 </article>`;
 }
 
 function head({ title, description, path, image }) {
-  const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — Tours in Rwanda, Burundi, Uganda & Tanzania`;
-  const ogImage = img(image || '1516426122078-c23e76319801', 1200, 630);
+  const fullTitle = title ? `${title} | ${site.name}` : tr('{name} — Tours in Rwanda, Burundi, Uganda, Tanzania & Kenya', { name: site.name });
+  const ogImage = img(image || '1667504248323-9e1f83d9af92', 1200, 630);
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${site.url}${path}">
+<link rel="canonical" href="${site.url}${link(path)}">${
+    path === '/404'
+      ? ''
+      : `\n${langs.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${site.url}${link(path, l.code)}">`).join('\n')}\n<link rel="alternate" hreflang="x-default" href="${site.url}${path}">`
+  }
 <meta name="theme-color" content="#17221c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${site.url}${path}">
+<meta property="og:url" content="${site.url}${link(path)}">
+<meta property="og:locale" content="${langs.find((l) => l.code === lang).locale}">
 <meta property="og:image" content="${ogImage}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -127,36 +133,48 @@ function head({ title, description, path, image }) {
 </head>`;
 }
 
-function header(active, overHero) {
+/** EN | FR switch: the same page in the other language. */
+function langSwitch(path) {
+  const target = path === '/404' ? '/' : path;
+  return `<div class="lang-switch" role="group" aria-label="${tr('Language')}">${langs
+    .map(
+      (l) =>
+        `<a href="${link(target, l.code)}" lang="${l.code}" hreflang="${l.code}" aria-label="${l.name}" data-lang-link${l.code === lang ? ' aria-current="true"' : ''}>${l.label}</a>`,
+    )
+    .join('')}</div>`;
+}
+
+function header(active, overHero, path) {
   return `
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">${tr('Skip to content')}</a>
 <header class="site-header${overHero ? ' site-header--over' : ''}" data-header>
   <div class="site-header__inner wrap">
-    <a class="brand" href="/" aria-label="${site.name} home">${logo}<span class="brand__name">Afrivista<span> Safaris</span></span></a>
-    <nav class="main-nav" aria-label="Main">
+    <a class="brand" href="${link('/')}" aria-label="${tr('{name} home', { name: site.name })}">${logo}<span class="brand__name">Afrivista<span> Safaris</span></span></a>
+    <nav class="main-nav" aria-label="${tr('Main')}">
       <ul>
         ${nav
           .map(
             (n) =>
-              `<li><a href="${n.href}"${n.key === active ? ' aria-current="page"' : ''}>${n.short ?? n.label}</a></li>`,
+              `<li><a href="${link(n.href)}"${n.key === active ? ' aria-current="page"' : ''}>${tr(n.short ?? n.label)}</a></li>`,
           )
           .join('')}
       </ul>
     </nav>
-    <button class="btn btn--sun btn--sm header-book" type="button" data-book>Book a trip</button>
+    ${langSwitch(path)}
+    <button class="btn btn--sun btn--sm header-book" type="button" data-book>${tr('Book a trip')}</button>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
-      ${icons.menu}<span class="sr-only">Open menu</span>
+      ${icons.menu}<span class="sr-only">${tr('Open menu')}</span>
     </button>
   </div>
 </header>
 <div class="mobile-nav" id="mobile-nav" hidden data-mobile-nav>
-  <nav aria-label="Mobile">
+  <nav aria-label="${tr('Mobile')}">
     <ul>
-      ${nav.map((n) => `<li><a href="${n.href}"${n.key === active ? ' aria-current="page"' : ''}>${n.label}</a></li>`).join('')}
+      ${nav.map((n) => `<li><a href="${link(n.href)}"${n.key === active ? ' aria-current="page"' : ''}>${tr(n.label)}</a></li>`).join('')}
     </ul>
   </nav>
-  <button class="btn btn--sun" type="button" data-book>Book a trip</button>
-  <p class="mobile-nav__contact">${site.whatsappLines.map((w) => `<a href="https://wa.me/${w.wa}" target="_blank" rel="noopener">${icons.whatsapp} WhatsApp ${w.number}</a>`).join('')}<a href="mailto:${site.email}">${icons.mail} ${site.email}</a></p>
+  <button class="btn btn--sun" type="button" data-book>${tr('Book a trip')}</button>
+  <p class="mobile-nav__contact"><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${icons.whatsapp} WhatsApp ${site.phone}</a><a href="mailto:${site.email}">${icons.mail} ${site.email}</a></p>
 </div>`;
 }
 
@@ -165,30 +183,29 @@ function footer() {
 <footer class="site-footer">
   <div class="wrap site-footer__grid">
     <div class="site-footer__brand">
-      <a class="brand" href="/">${logo}<span class="brand__name">Afrivista<span> Safaris</span></span></a>
-      <p>Gorilla treks, wildlife safaris and cultural tours in Rwanda, Burundi, Uganda and Tanzania, planned and guided by an East African team.</p>
+      <a class="brand" href="${link('/')}">${logo}<span class="brand__name">Afrivista<span> Safaris</span></span></a>
+      <p>${tr('Gorilla treks, wildlife safaris and cultural tours in Rwanda, Burundi, Uganda, Tanzania and Kenya, planned and guided by an East African team.')}</p>
       <form class="newsletter" data-newsletter>
-        <label for="nl-email">Get our seasonal trip notes</label>
+        <label for="nl-email">${tr('Get our seasonal trip notes')}</label>
         <div class="newsletter__row">
-          <input id="nl-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-          <button class="btn btn--sun btn--sm" type="submit">Subscribe</button>
+          <input id="nl-email" type="email" name="email" placeholder="${tr('you@example.com')}" required autocomplete="email">
+          <button class="btn btn--sun btn--sm" type="submit">${tr('Subscribe')}</button>
         </div>
         <p class="newsletter__msg" role="status" aria-live="polite"></p>
       </form>
     </div>
     <div>
-      <h2 class="site-footer__h">Explore</h2>
-      <ul>${nav.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul>
+      <h2 class="site-footer__h">${tr('Explore')}</h2>
+      <ul>${nav.map((n) => `<li><a href="${link(n.href)}">${tr(n.label)}</a></li>`).join('')}</ul>
     </div>
     <div>
-      <h2 class="site-footer__h">Countries</h2>
-      <ul>${countries.map((c) => `<li><a href="/destinations/#${c.slug}">${c.name}</a></li>`).join('')}</ul>
+      <h2 class="site-footer__h">${tr('Countries')}</h2>
+      <ul>${countries.map((c) => `<li><a href="${link('/destinations/')}#${c.slug}">${c.name}</a></li>`).join('')}</ul>
     </div>
     <div>
-      <h2 class="site-footer__h">Talk to us</h2>
+      <h2 class="site-footer__h">${tr('Talk to us')}</h2>
       <ul class="site-footer__contact">
-        ${site.whatsappLines.map((w) => `<li><a href="https://wa.me/${w.wa}" target="_blank" rel="noopener">${icons.whatsapp} WhatsApp ${w.number}</a></li>`).join('')}
-        <li><a href="tel:${site.phone.replace(/\s/g, '')}">${icons.phone} ${site.phone}</a></li>
+        <li><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">${icons.whatsapp} WhatsApp ${site.phone}</a></li>
         <li><a href="mailto:${site.email}">${icons.mail} ${site.email}</a></li>
         <li>${icons.pin} ${site.office}</li>
       </ul>
@@ -199,7 +216,7 @@ function footer() {
     <p class="site-footer__social"><a href="${site.social.instagram}">Instagram</a><a href="${site.social.facebook}">Facebook</a><a href="${site.social.youtube}">YouTube</a></p>
   </div>
 </footer>
-<a class="wa-float" href="https://wa.me/${site.whatsapp}" aria-label="Chat on WhatsApp">${icons.whatsapp}</a>`;
+<a class="wa-float" href="https://wa.me/${site.whatsapp}" aria-label="${tr('Chat on WhatsApp')}">${icons.whatsapp}</a>`;
 }
 
 /** Booking dialog, shared by every quick-book button on the site. */
@@ -207,15 +224,15 @@ function bookingDialog() {
   const options = tourOptions(true);
   return `
 <dialog class="book-dialog" id="book-dialog" aria-labelledby="book-title" data-book-dialog data-countries="${esc(
-    JSON.stringify(Object.fromEntries(countries.map((c) => [c.slug, { name: c.name, photo: img(c.photo, 900, 420) }]))),
+    JSON.stringify(Object.fromEntries(countries.map((c) => [c.slug, { ...countryVars(c), photo: img(c.photo, 900, 420) }]))),
   )}">
   <div class="book-dialog__media" data-book-media>
-    <img src="${img('1516426122078-c23e76319801', 900, 420)}" alt="" data-book-photo data-default-photo="${img('1516426122078-c23e76319801', 900, 420)}">
+    <img src="${img('1667504248323-9e1f83d9af92', 900, 420)}" alt="" data-book-photo data-default-photo="${img('1667504248323-9e1f83d9af92', 900, 420)}">
     <div class="book-dialog__media-text">
-      <h2 id="book-title" data-book-title>Plan your trip</h2>
-      <p data-book-meta>Tell us when and who — we reply within one working day with availability and a quote.</p>
+      <h2 id="book-title" data-book-title>${tr('Plan your trip')}</h2>
+      <p data-book-meta>${tr('Tell us when and who — we reply within one working day with availability and a quote.')}</p>
     </div>
-    <button class="icon-btn book-dialog__close" type="button" data-book-close aria-label="Close">${icons.close}</button>
+    <button class="icon-btn book-dialog__close" type="button" data-book-close aria-label="${tr('Close')}">${icons.close}</button>
   </div>
   ${bookingForm('dlg', options)}
 </dialog>`;
@@ -227,96 +244,88 @@ export function bookingForm(prefix, options = null, { full = false } = {}) {
 <form class="book-form${full ? ' book-form--full' : ''}" data-booking-form novalidate>
   <div class="book-form__steps" data-form-body>
     <div class="field field--wide">
-      <label for="${prefix}-country">Country</label>
+      <label for="${prefix}-country">${tr('Country')}</label>
       <select id="${prefix}-country" name="country" data-country-select>
-        <option value="">Any country</option>
+        <option value="">${tr('Any country')}</option>
         ${countries.map((c) => `<option value="${c.slug}">${c.name}</option>`).join('')}
       </select>
     </div>
     <div class="field field--wide">
-      <label for="${prefix}-tour">Experience</label>
+      <label for="${prefix}-tour">${tr('Experience')}</label>
       <select id="${prefix}-tour" name="tour" data-tour-select>
-        <option value="">Not sure yet — help me plan</option>
+        <option value="">${tr('Not sure yet — help me plan')}</option>
         ${opts}
       </select>
     </div>
     <div class="field field--wide">
-      <label for="${prefix}-dates">Travel dates</label>
-      <input id="${prefix}-dates" name="dates" type="text" placeholder="Choose your dates" data-datepicker required autocomplete="off">
-      <p class="field__err" data-err="dates">Choose when you’d like to travel.</p>
+      <label for="${prefix}-dates">${tr('Travel dates')}</label>
+      <input id="${prefix}-dates" name="dates" type="text" placeholder="${tr('Choose your dates')}" data-datepicker required autocomplete="off">
+      <p class="field__err" data-err="dates">${tr('Choose when you’d like to travel.')}</p>
     </div>
     <div class="field field--stepper">
-      <span class="label" id="${prefix}-adults-l">Adults</span>
+      <span class="label" id="${prefix}-adults-l">${tr('Adults')}</span>
       <div class="stepper" role="group" aria-labelledby="${prefix}-adults-l">
-        <button type="button" data-step="-1" aria-label="Fewer adults">−</button>
+        <button type="button" data-step="-1" aria-label="${tr('Fewer adults')}">−</button>
         <input name="adults" type="number" min="1" max="20" value="2" inputmode="numeric" aria-labelledby="${prefix}-adults-l">
-        <button type="button" data-step="1" aria-label="More adults">+</button>
+        <button type="button" data-step="1" aria-label="${tr('More adults')}">+</button>
       </div>
     </div>
     <div class="field field--stepper">
-      <span class="label" id="${prefix}-kids-l">Children</span>
+      <span class="label" id="${prefix}-kids-l">${tr('Children')}</span>
       <div class="stepper" role="group" aria-labelledby="${prefix}-kids-l">
-        <button type="button" data-step="-1" aria-label="Fewer children">−</button>
+        <button type="button" data-step="-1" aria-label="${tr('Fewer children')}">−</button>
         <input name="children" type="number" min="0" max="20" value="0" inputmode="numeric" aria-labelledby="${prefix}-kids-l">
-        <button type="button" data-step="1" aria-label="More children">+</button>
+        <button type="button" data-step="1" aria-label="${tr('More children')}">+</button>
       </div>
     </div>
     ${
       full
-        ? `<div class="field">
-      <label for="${prefix}-budget">Budget per person</label>
+        ? `<div class="field field--wide">
+      <label for="${prefix}-budget">${tr('Budget per person')}</label>
       <select id="${prefix}-budget" name="budget">
-        <option value="">No fixed budget</option>
-        <option>Under $2,000</option>
-        <option>$2,000–$4,000</option>
-        <option>$4,000–$7,000</option>
-        <option>Over $7,000</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="${prefix}-lodging">Lodging style</label>
-      <select id="${prefix}-lodging" name="lodging">
-        <option>Comfortable mid-range</option>
-        <option>Luxury lodges & hotels</option>
-        <option>Simple & budget-friendly</option>
+        <option value="">${tr('No fixed budget')}</option>
+        <option>${tr('Under $2,000')}</option>
+        <option>${tr('$2,000–$4,000')}</option>
+        <option>${tr('$4,000–$7,000')}</option>
+        <option>${tr('Over $7,000')}</option>
       </select>
     </div>`
         : ''
     }
     <div class="field">
-      <label for="${prefix}-name">Full name</label>
+      <label for="${prefix}-name">${tr('Full name')}</label>
       <input id="${prefix}-name" name="name" type="text" required autocomplete="name">
-      <p class="field__err" data-err="name">Enter your name.</p>
+      <p class="field__err" data-err="name">${tr('Enter your name.')}</p>
     </div>
     <div class="field">
-      <label for="${prefix}-email">Email</label>
+      <label for="${prefix}-email">${tr('Email')}</label>
       <input id="${prefix}-email" name="email" type="email" required autocomplete="email">
-      <p class="field__err" data-err="email">Enter an email address like name@example.com.</p>
+      <p class="field__err" data-err="email">${tr('Enter an email address like name@example.com.')}</p>
     </div>
     <div class="field field--wide">
-      <label for="${prefix}-phone">Phone or WhatsApp <span class="opt">(optional)</span></label>
+      <label for="${prefix}-phone">${tr('Phone or WhatsApp')} <span class="opt">${tr('(optional)')}</span></label>
       <input id="${prefix}-phone" name="phone" type="tel" autocomplete="tel">
     </div>
     ${
       full
         ? `<div class="field field--wide">
-      <label for="${prefix}-msg">Anything else we should know? <span class="opt">(optional)</span></label>
-      <textarea id="${prefix}-msg" name="message" rows="4" placeholder="Celebrations, dietary needs, fitness for treks, places you’ve already been…"></textarea>
+      <label for="${prefix}-msg">${tr('Anything else we should know?')} <span class="opt">${tr('(optional)')}</span></label>
+      <textarea id="${prefix}-msg" name="message" rows="4" placeholder="${tr('Celebrations, dietary needs, fitness for treks, places you’ve already been…')}"></textarea>
     </div>`
         : ''
     }
     <div class="book-form__foot field--wide">
-      <p class="book-form__note">No payment now. We confirm availability first, then send a quote.</p>
-      <button class="btn btn--sun" type="submit">Send booking request</button>
+      <p class="book-form__note">${tr('No payment now. We confirm availability first, then send a quote.')}</p>
+      <button class="btn btn--sun" type="submit">${tr('Send booking request')}</button>
     </div>
   </div>
   <div class="book-form__done" data-form-done hidden tabindex="-1">
     <span class="book-form__tick">${icons.check}</span>
-    <h3>Booking request sent</h3>
-    <p data-done-text>We’ll reply within one working day with availability and a quote.</p>
-    <p class="book-form__alt" data-done-alt hidden>To reach us faster, send the same details directly:
-      <a class="btn btn--ghost btn--sm" data-done-wa href="#" target="_blank" rel="noopener">${icons.whatsapp} Send on WhatsApp</a>
-      <a class="btn btn--ghost btn--sm" data-done-mail href="#">${icons.mail} Send by email</a>
+    <h3>${tr('Booking request sent')}</h3>
+    <p data-done-text>${tr('We’ll reply within one working day with availability and a quote.')}</p>
+    <p class="book-form__alt" data-done-alt hidden>${tr('To reach us faster, send the same details directly:')}
+      <a class="btn btn--ghost btn--sm" data-done-wa href="#" target="_blank" rel="noopener">${icons.whatsapp} ${tr('Send on WhatsApp')}</a>
+      <a class="btn btn--ghost btn--sm" data-done-mail href="#">${icons.mail} ${tr('Send by email')}</a>
     </p>
   </div>
 </form>`;
@@ -325,7 +334,7 @@ export function bookingForm(prefix, options = null, { full = false } = {}) {
 export function page({ key, title, description, path, image, overHero = false, body }) {
   return `${head({ title, description, path, image })}
 <body data-page="${key}">
-${header(key, overHero)}
+${header(key, overHero, path)}
 <main id="main">
 ${body}
 </main>
